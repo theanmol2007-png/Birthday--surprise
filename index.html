@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+}
+
+/* LOGIN BOX */
+.login-box{
+  background: rgba(255,255,255,0.1);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  backdrop-filter: blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  margin:10px;
+  width:200px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ffcc00;
+  cursor:pointer;
+}
+
+/* HIDDEN SCREENS */
+.screen{
+  display:none;
+  position:absolute;
+  text-align:center;
+}
+
+/* CAKE */
+.cake{
+  font-size:80px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+
+/* FINAL MESSAGE */
+.final{
+  font-size:30px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px white;}
+  to{ text-shadow:0 0 30px yellow;}
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:yellow;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-box" id="login">
+  <h2>Sweet Login 🍭</h2>
+  <input type="text" id="name" placeholder="Enter Name"><br>
+  <button onclick="start()">Let's Go 🎁</button>
+</div>
+
+<!-- SURPRISE -->
+<div class="screen" id="surprise">
+  <h2>✨ There's a surprise waiting for you 💖</h2>
+</div>
+
+<!-- CAKE -->
+<div class="screen" id="cakeScreen">
+  <div class="cake">🎂</div>
+  <h2>Magical Cake Time ✨</h2>
+  <button onclick="finalScreen()">Begin Magic →</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen final" id="final">
+  <h1 id="wish"></h1>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid">
+</audio>
+
+<script>
+function start(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("surprise").style.display="block";
+
+  setTimeout(()=>{
+    document.getElementById("surprise").style.display="none";
+    document.getElementById("cakeScreen").style.display="block";
+  },2000);
+}
+
+function finalScreen(){
+  let name = document.getElementById("name").value || "Dear";
+
+  document.getElementById("cakeScreen").style.display="none";
+  document.getElementById("final").style.display="block";
+
+  document.getElementById("wish").innerHTML =
+    "🎉 Happy Birthday " + name + " 💖";
+
+  // CONFETTI
+  for(let i=0;i<50;i++){
+    let conf = document.createElement("div");
+    conf.className="confetti";
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+    document.body.appendChild(conf);
+  }
+}
+</script>
+
+</body>
+</html>
